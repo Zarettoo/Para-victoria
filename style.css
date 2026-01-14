@@ -1,0 +1,209 @@
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Quicksand', sans-serif;
+    overflow: hidden;
+    position: relative;
+
+    /* --- INICIO DEL NUEVO ESTILO DE FONDO --- */
+
+    /* 1. Color base: Rosa Pastel */
+    background-color: #ffd1dc;
+
+    /* 2. Patrón de Telarañas */
+    /* IMPORTANTE: Reemplaza la URL de abajo con la de la imagen de patrón de telaraña transparente que encuentres */
+    /* He puesto una textura suave temporalmente para que veas como funciona */
+    background-image: url('https://png.pngtree.com/png-vector/20221105/ourlarge/pngtree-spider-web-doodle-set-collection-spiderweb-pattern-design-vector-png-image_40454426.jpg');
+
+    background-repeat: repeat; /* Hace que el patrón se repita como mosaico */
+    background-size: auto;     /* Mantiene el tamaño original del patrón */
+
+    /* Opcional: esto ayuda a que el patrón blanco se mezcle suavemente con el rosa */
+    background-blend-mode: soft-light;
+
+    /* --- FIN DEL NUEVO ESTILO DE FONDO --- */
+}
+
+/* Ocultamos la imagen de cabecera roja anterior para que se vea el rosa */
+body::before {
+    display: none;
+}
+
+/* El contenedor central (el recuadro blanco) */
+.contenedor {
+    text-align: center;
+    z-index: 10;
+    background: rgba(255, 255, 255, 0.95); /* Un poco transparente para que se intuya el fondo */
+    padding: 3rem;
+    border-radius: 30px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+    /* Cambiamos el borde azul por un rosa más oscuro o rojo Spiderman */
+    border: 4px solid #ff4d6d;
+    max-width: 80%;
+}
+
+h1 {
+    font-family: 'Dancing Script', cursive;
+    color: #d32f2f; /* Rojo para el título */
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+p {
+    font-size: 1.2rem;
+    color: #555;
+    margin-bottom: 2rem;
+    font-weight: 600;
+}
+
+/* Estilo para el botón */
+#btnMagia {
+    background-color: #ff4d6d; /* Botón rosa intenso */
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: transform 0.3s, background-color 0.3s, box-shadow 0.3s;
+    box-shadow: 0 4px 15px rgba(255, 77, 109, 0.4);
+}
+
+#btnMagia:hover {
+    background-color: #ff2a55;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(255, 77, 109, 0.6);
+}
+
+/* Animación de los elementos que caen */
+.corazon {
+    position: absolute;
+    top: -50px;
+    font-size: 26px;
+    animation: caer linear infinite;
+    user-select: none;
+    z-index: 1;
+    opacity: 0.8;
+}
+
+@keyframes caer {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+/* Pantalla de la canción */
+#pantalla-cancion {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: black;
+    display: none; /* Se oculta por defecto */
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+}
+
+/* Cuando se activa la pantalla */
+#pantalla-cancion.activa {
+    display: flex;
+}
+
+#letras-container {
+    color: white;
+    font-size: 2rem;
+    font-family: 'Dancing Script', cursive;
+    text-align: center;
+    padding: 20px;
+    z-index: 110;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+}
+
+/* Flores o elementos que aparecen en el fondo negro */
+.flor-negra {
+    position: absolute;
+    font-size: 30px;
+    animation: aparecerYDesvanecer 4s forwards;
+    pointer-events: none;
+}
+
+@keyframes aparecerYDesvanecer {
+    0% { transform: scale(0); opacity: 0; }
+    50% { opacity: 1; transform: scale(1.2) rotate(20deg); }
+    100% { transform: scale(1); opacity: 0; }
+}
+
+#btnVolver {
+    position: absolute;
+    bottom: 20px;
+    background: transparent;
+    color: #444;
+    border: 1px solid #444;
+    padding: 5px 10px;
+    cursor: pointer;
+}
+#btnParaTi {
+    background-color: #1a237e; /* Azul oscuro Spidey */
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(26, 35, 126, 0.4);
+    transition: all 0.3s ease;
+    margin-top: 10px;
+}
+
+#btnParaTi:hover {
+    background-color: #283593;
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(26, 35, 126, 0.6);
+}
+
+#btnParaTi:active {
+    transform: scale(0.95);
+}
+
+#btnParaTi {
+    /* Color azul Spiderman */
+    background-color: #1a237e;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 50px;
+    cursor: pointer;
+    /* Sombra sutil para darle profundidad */
+    box-shadow: 0 4px 15px rgba(26, 35, 126, 0.4);
+    /* Transiciones suaves para los efectos al pasar el mouse */
+    transition: transform 0.3s, background-color 0.3s, box-shadow 0.3s;
+    margin-top: 10px;
+    /* Alineación para que el texto y el icono se vean bien */
+    display: inline-flex;
+    align-items: center;
+    gap: 8px; /* Espacio entre el texto y el icono */
+}
+
+/* Efecto al pasar el mouse por encima */
+#btnParaTi:hover {
+    /* Color un poco más claro al pasar el mouse */
+    background-color: #283593;
+    /* El botón se hace un poco más grande */
+    transform: scale(1.05);
+    /* La sombra se intensifica */
+    box-shadow: 0 6px 20px rgba(26, 35, 126, 0.6);
+}
+
+/* Efecto al hacer clic */
+#btnParaTi:active {
+    transform: scale(0.95); /* Efecto de que se hunde */
+}
